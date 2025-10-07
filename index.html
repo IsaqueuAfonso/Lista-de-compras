@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de compras</title>
+
+    <link rel="stylesheet" href="./styles/index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <form>
+      <img src="./assets/logo.svg" alt="" />
+
+      <div class="container-link-button">
+        <a href="#" class="link-button">
+          <img src="./assets/arrow-left.svg" alt="" />
+          <span>Voltar</span>
+        </a>
+      </div>
+
+      <h1>Compras da semana</h1>
+
+      <div class="add-item">
+        <label class="sr-only" for="add-item">Adicione um novo item</label>
+        <input
+          type="text"
+          placeholder="Adicione um novo item"
+          id="add-item-input"
+        />
+        <button type="submit" id="btn-add-button">Adicionar item</button>
+      </div>
+
+      <div class="items">
+        <div class="item">
+          <label class="checkbox">
+            <input type="checkbox" />
+            <span class="checkmark"></span>
+            <span class="sr-only">Pão de forma</span>
+          </label>
+          <span>Pão de forma</span>
+          <button type="button" class="delete-button">
+            <img src="./assets/trash.svg" alt="Remover item" />
+          </button>
+        </div>
+
+        <div class="item">
+          <label class="checkbox">
+            <input type="checkbox" />
+            <span class="checkmark"></span>
+            <span class="sr-only">Café Preto</span>
+          </label>
+          <span>Café Preto</span>
+          <button type="button" class="delete-button">
+            <img src="./assets/trash.svg" alt="Remover item" />
+          </button>
+        </div>
+
+        <div class="item">
+          <label class="checkbox">
+            <input type="checkbox" />
+            <span class="checkmark"></span>
+            <span class="sr-only">Suco de laranja</span>
+          </label>
+          <span>Suco de laranja</span>
+          <button type="button" class="delete-button">
+            <img src="./assets/trash.svg" alt="Remover item" />
+          </button>
+        </div>
+
+        <div class="item">
+          <label class="checkbox">
+            <input type="checkbox" />
+            <span class="checkmark"></span>
+            <span class="sr-only">Bolacha</span>
+          </label>
+          <span>Bolacha</span>
+          <button type="button" class="delete-button">
+            <img src="./assets/trash.svg" alt="Remover item" />
+          </button>
+        </div>
+      </div>
+
+      <div class="alert">
+        <img src="./assets/error.svg" alt="" />
+        <span>O item foi removido da lista</span>
+        <button type="button" id="button-alert">
+          <img src="./assets/delete.svg" alt="" />
+        </button>
+      </div>
+    </form>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

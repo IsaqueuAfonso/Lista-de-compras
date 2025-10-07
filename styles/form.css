@@ -1,0 +1,207 @@
+form {
+  width: 100%;
+  max-width: 39.1875rem;
+  height: auto;
+  margin-inline: auto;
+  margin-top: 1.5625rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 2rem;
+
+  & img[src*="logo"] {
+    max-width: max-content;
+    max-height: max-content;
+    margin-bottom: 3.875rem;
+  }
+
+  & .container-link-button {
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: flex-start;
+    color: var(--color-brand);
+    font: var(--link);
+    & .link-button {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      & img {
+        height: 1.04rem;
+      }
+    }
+  }
+
+  & h1 {
+    font: var(--title);
+    color: var(--content-primary);
+    align-self: flex-start;
+    margin-top: 1rem;
+    margin-bottom: 2.75rem;
+  }
+
+  & .add-item {
+    width: 100%;
+    display: flex;
+    gap: 1rem;
+    & input,
+    & button {
+      all: unset;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: inherit;
+    }
+    & input {
+      width: 100%;
+      color: var(--content-tertiary);
+      font: 400 1rem/140% "Inter", sans-serif;
+      max-width: 28.1875rem;
+      background-color: var(--background-secondary);
+      padding: 0.6875rem 1.125rem;
+      border: 2px solid var(--border-primary);
+      border-radius: 0.75rem;
+      &:hover {
+        border-color: var(--border-hover);
+      }
+      &:focus {
+        border-color: var(--color-brand);
+        color: var(--content-primary);
+      }
+    }
+    & button {
+      min-width: 10rem;
+      background-color: var(--color-brand);
+      color: var(--always-white);
+      font: var(--label);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      transition: background-color 0.4s ease;
+      cursor: pointer;
+      &:hover {
+        background-color: var(--color-brand-hover);
+      }
+    }
+  }
+
+  & .items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 2.5rem;
+    & .item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      background-color: var(--background-secondary);
+      padding: 0.5rem;
+      border-radius: 0.75rem;
+
+      & .checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        position: relative;
+        & input {
+          position: absolute;
+          opacity: 0;
+          width: 1rem;
+          height: 1rem;
+          border-radius: 0.375rem;
+          margin: 0;
+          cursor: pointer;
+        }
+        & input:checked + .checkmark {
+          background-color: var(--color-brand);
+          border-color: var(--color-brand);
+        }
+        & .checkmark {
+          width: 1rem;
+          height: 1rem;
+          border: 1px solid var(--border-primary);
+          border-radius: 0.375rem;
+          position: relative;
+          transition: all 0.3s ease;
+          display: inline-block;
+          background-color: var(--background-secondary);
+        }
+        & .checkmark::after {
+          content: "";
+          position: absolute;
+          display: none;
+          left: 5px;
+          top: 1px;
+          width: 5px;
+          height: 10px;
+          border: solid white;
+          border-width: 0 2px 2px 0;
+          transform: rotate(45deg);
+        }
+        & input:checked + .checkmark::after {
+          display: block;
+        }
+        &:hover .checkmark {
+          border-color: var(--border-hover);
+        }
+        & input:focus + .checkmark {
+          outline: 1px solid var(--color-brand);
+        }
+      }
+      & span {
+        font: var(--paragraph);
+        color: var(--content-secondary);
+      }
+      & button {
+        all: unset;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: inherit;
+        margin-left: auto;
+        cursor: pointer;
+      }
+    }
+  }
+
+  & .alert {
+    display: none;
+    gap: 0.5rem;
+    align-items: center;
+
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 2.25rem;
+    border-radius: 0.75rem;
+    background-color: var(--color-danger);
+
+    & span {
+      font: var(--label);
+      color: var(--always-white);
+    }
+
+    & button {
+      all: unset;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: inherit;
+      margin-left: auto;
+      cursor: pointer;
+    }
+  }
+}
+
+@media (max-width: 454px) {
+  form {
+    & img[src*="logo"] {
+      display: none;
+    }
+    & .add-item {
+      flex-direction: column;
+      & button {
+        text-align: center;
+      }
+    }
+  }
+}
